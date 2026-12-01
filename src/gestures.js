@@ -1,4 +1,4 @@
-import {PoseHold} from './pose-hold.js?v=8be28f03af82';
+import {PoseHold} from './pose-hold.js?v=b3b0a1962bc6';
 
 const LIMBS = [
   {side:'left',arm:[11,13,15],leg:[23,25,27]},
