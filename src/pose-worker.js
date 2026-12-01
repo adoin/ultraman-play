@@ -1,5 +1,5 @@
 self.exports = {};
-importScripts('../public/vendor/vision_bundle.js?v=b3b0a1962bc6');
+importScripts('../public/vendor/vision_bundle.js?v=263cf11b668d');
 const { FilesetResolver, PoseLandmarker, GestureRecognizer } = self.exports;
 let model,hands,vision,delegate='GPU';
 self.onmessage=async({data})=>{

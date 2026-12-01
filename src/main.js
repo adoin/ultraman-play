@@ -1,12 +1,12 @@
-import {BattleEngine,MIN_CAST_RANGE,MOVES,WAVES} from './combat.js?v=b3b0a1962bc6';
-import {BattleScene} from './scene.js?v=b3b0a1962bc6';
-import {GestureRecognizer} from './gestures.js?v=b3b0a1962bc6';
-import {PoseService} from './pose-service.js?v=b3b0a1962bc6';
-import {GameAudio} from './game-audio.js?v=b3b0a1962bc6';
-import {initLanguageUI,t} from './i18n.js?v=b3b0a1962bc6';
-import {CENTER_AIM,limitAim} from './targeting.js?v=b3b0a1962bc6';
-import {DRAFT_TIME,MANA_COST} from './progression.js?v=b3b0a1962bc6';
-import {UpgradeGestureHold} from './upgrade-gestures.js?v=b3b0a1962bc6';
+import {BattleEngine,MOVES,WAVES,minimumCastRange} from './combat.js?v=263cf11b668d';
+import {BattleScene} from './scene.js?v=263cf11b668d';
+import {GestureRecognizer} from './gestures.js?v=263cf11b668d';
+import {PoseService} from './pose-service.js?v=263cf11b668d';
+import {GameAudio} from './game-audio.js?v=263cf11b668d';
+import {initLanguageUI,t} from './i18n.js?v=263cf11b668d';
+import {CENTER_AIM,limitAim} from './targeting.js?v=263cf11b668d';
+import {DRAFT_TIME,MANA_COST} from './progression.js?v=263cf11b668d';
+import {UpgradeGestureHold} from './upgrade-gestures.js?v=263cf11b668d';
 
 const $ = id => document.getElementById(id);
 const video = $('video');
@@ -201,7 +201,7 @@ function updateHUD() {
   for (const button of moveButtons) {
     const kind = button.dataset.action;
     const left = battle.cooldown(kind);
-    const tooClose = MOVES[kind].cooldown && target && battle.rangeTo(target)<MIN_CAST_RANGE;
+    const tooClose = target && battle.rangeTo(target)<minimumCastRange(kind);
     const cost = MANA_COST[kind]??0;
     button.setAttribute('aria-disabled',String(!battle.active||left>0||!!tooClose||cost>progress.mana));
     const display = button.querySelector('small');
@@ -247,8 +247,10 @@ function setDefense() {
   const depth = Number(down.has('forward'))-Number(down.has('back'));
   const lateral = down.has('left')||down.has('right');
   const longitudinal = down.has('forward')||down.has('back');
-  battle.setMovement(lateral?x:tracking?.moveX??0,longitudinal?depth:tracking?.moveDepth??0);
-  battle.setDefense(down.has('guard')||!!tracking?.guard,lateral?x:tracking?.lean??0);
+  const holdingAttack = tracking?.action || tracking?.seal || battle.action?.prepared;
+  battle.setMovement(lateral?x:holdingAttack?0:tracking?.moveX??0,longitudinal?depth:holdingAttack?0:tracking?.moveDepth??0);
+  const lean = lateral ? x : holdingAttack ? battle.lean : tracking?.lean??0;
+  battle.setDefense(down.has('guard')||!!tracking?.guard,lean);
 }
 
 function releaseInputs() {
@@ -560,7 +562,7 @@ function frame(now) {
   }
   battle.update(battle.progression.draft?elapsed:dt);
   sendVideoFrame(now);
-  scene?.render(dt,tracking,aim,aimTolerance());
+  scene?.render(dt,tracking,aim,aimTolerance(),mode!=='keyboard');
   updateHUD();
   requestAnimationFrame(frame);
 }
