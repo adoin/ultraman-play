@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
-import {ARENA,CREATURES,MOVES,isMelee} from './combat.js?v=263cf11b668d';
-import {chooseScreenTarget} from './targeting.js?v=263cf11b668d';
-import {DROP_COLORS} from './progression.js?v=263cf11b668d';
+import {ARENA,CREATURES,MOVES,isMelee} from './combat.js?v=60d5d0fd93f2';
+import {chooseScreenTarget} from './targeting.js?v=60d5d0fd93f2';
+import {DROP_COLORS} from './progression.js?v=60d5d0fd93f2';
 
 const v = (x=0,y=0,z=0) => new THREE.Vector3(x,y,z);
 const random = i => ((Math.sin(i*78.233)*43758.5453)%1+1)%1;
@@ -283,6 +283,7 @@ export class BattleScene {
     const {root,mixer,shadow,marker} = actor;
     const time = this.battle.time;
     const elapsed = time-(enemy.deadAt ?? time);
+    root.scale.setScalar(CREATURES[enemy.kind].height*(this.battle.training?.8:1));
     root.position.set(enemy.x,enemy.hp ? 0 : -Math.min(.47,elapsed*.49),worldZ(enemy.distance));
     const angle = Math.atan2(this.battle.eyeX-enemy.x,enemy.distance-this.battle.player.depth);
     root.rotation.y = angle;
@@ -498,7 +499,8 @@ export class BattleScene {
     const focus = motionView ? .62 : distance<5 && height>4 ? 2.25 : 1.71-nearSmall*1.58;
     this.focusY = THREE.MathUtils.lerp(this.focusY??1.71,focus,1-Math.exp(-dt*3.2));
     this.camera.lookAt(player.x+this.battle.lean*.39,this.focusY,worldZ(player.depth)-8.6);
-    this.selection = this.battle.status==='playing' ? this.aimAt(point,tolerance).target : null;
+    this.selection = this.battle.status==='playing' ?
+      (this.battle.training ? nearest : this.aimAt(point,tolerance).target) : null;
     this.focusRing.visible = !!this.selection;
     if (this.selection) this.focusRing.position.set(this.selection.x,.045,worldZ(this.selection.distance));
     if (motionView && (!this.battle.action || this.battle.action.prepared)) this.animateTrackedViewmodel(tracking,dt);
