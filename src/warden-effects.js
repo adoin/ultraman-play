@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import {lightRibbon,revealRibbon} from './combat-light.js?v=73421cfe73a3';
-import {ARENA,CREATURES,MOVES} from './combat.js?v=73421cfe73a3';
+import {lightRibbon,revealRibbon} from './combat-light.js?v=a59bf574264d';
+import {ARENA,CREATURES,MOVES} from './combat.js?v=a59bf574264d';
 
 const v=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const axis=v(0,1,0);
