@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
-import {ARENA,CREATURES,MOVES} from './combat.js?v=b96a0ef0e2f5';
-import {chooseScreenTarget} from './targeting.js?v=b96a0ef0e2f5';
-import {DROP_COLORS} from './progression.js?v=b96a0ef0e2f5';
-import {Warden} from './warden.js?v=b96a0ef0e2f5';
-import {SwordArt} from './sword-art.js?v=b96a0ef0e2f5';
+import {ARENA,CREATURES,MOVES} from './combat.js?v=4f51609a2720';
+import {chooseScreenTarget} from './targeting.js?v=4f51609a2720';
+import {DROP_COLORS} from './progression.js?v=4f51609a2720';
+import {Warden} from './warden.js?v=4f51609a2720';
+import {SwordArt} from './sword-art.js?v=4f51609a2720';
 
 const v = (x=0,y=0,z=0) => new THREE.Vector3(x,y,z);
 const random = i => ((Math.sin(i*78.233)*43758.5453)%1+1)%1;

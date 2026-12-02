@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {ARENA} from './combat.js?v=b96a0ef0e2f5';
+import {ARENA} from './combat.js?v=4f51609a2720';
 
 // Armored field suit. The joint hierarchy keeps the fists, feet and seal on the same body.
 export class Warden {

@@ -1,14 +1,14 @@
-import {BattleEngine,MOVES,SWORD_MOVES,WAVES} from './combat.js?v=b96a0ef0e2f5';
-import {BattleScene} from './scene.js?v=b96a0ef0e2f5';
-import {GestureRecognizer} from './gestures.js?v=b96a0ef0e2f5';
-import {PoseService} from './pose-service.js?v=b96a0ef0e2f5';
-import {GameAudio} from './game-audio.js?v=b96a0ef0e2f5';
-import {initLanguageUI,t} from './i18n.js?v=b96a0ef0e2f5';
-import {CENTER_AIM,limitAim} from './targeting.js?v=b96a0ef0e2f5';
-import {DRAFT_TIME,MANA_COST} from './progression.js?v=b96a0ef0e2f5';
-import {UpgradeGestureHold} from './upgrade-gestures.js?v=b96a0ef0e2f5';
-import {TRAINING_STEPS,SWORD_TRAINING,drawTrainingPose} from './training.js?v=b96a0ef0e2f5';
-import {swordHand} from './sword-gestures.js?v=b96a0ef0e2f5';
+import {BattleEngine,MOVES,SWORD_MOVES,WAVES} from './combat.js?v=4f51609a2720';
+import {BattleScene} from './scene.js?v=4f51609a2720';
+import {GestureRecognizer} from './gestures.js?v=4f51609a2720';
+import {PoseService} from './pose-service.js?v=4f51609a2720';
+import {GameAudio} from './game-audio.js?v=4f51609a2720';
+import {initLanguageUI,t} from './i18n.js?v=4f51609a2720';
+import {CENTER_AIM,limitAim} from './targeting.js?v=4f51609a2720';
+import {DRAFT_TIME,MANA_COST} from './progression.js?v=4f51609a2720';
+import {UpgradeGestureHold} from './upgrade-gestures.js?v=4f51609a2720';
+import {TRAINING_STEPS,SWORD_TRAINING,drawTrainingPose} from './training.js?v=4f51609a2720';
+import {swordHand} from './sword-gestures.js?v=4f51609a2720';
 
 const $ = id => document.getElementById(id);
 const video = $('video');
