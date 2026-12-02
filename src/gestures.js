@@ -1,6 +1,6 @@
-import {PoseHold} from './pose-hold.js?v=b86af8f97a8d';
-import {SwordGestures} from './sword-gestures.js?v=b86af8f97a8d';
-import {cameraHorizontal,bodyPose} from './body-pose.js?v=b86af8f97a8d';
+import {PoseHold} from './pose-hold.js?v=76b6ceb39636';
+import {SwordGestures} from './sword-gestures.js?v=76b6ceb39636';
+import {cameraHorizontal,bodyPose} from './body-pose.js?v=76b6ceb39636';
 
 const LIMBS = [
   {side:'left',arm:[11,13,15],leg:[23,25,27]},

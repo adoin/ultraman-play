@@ -1,4 +1,4 @@
-import {CHARGE_COST,Progression,WARD_INTERVAL} from './progression.js?v=b86af8f97a8d';
+import {CHARGE_COST,Progression,WARD_INTERVAL} from './progression.js?v=76b6ceb39636';
 
 export const CREATURES = {
   'cinder-walker':{hp:126,speed:1.55,reach:3.1,height:3.4,color:0xff9854,attacks:['heavy','shot']},

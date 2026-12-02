@@ -1,6 +1,6 @@
 /** Keeps one warmed recognizer alive independently of camera/video lifetimes. */
 export class PoseService {
-  constructor({createWorker=()=>new Worker(new URL('./pose-worker.js?v=b86af8f97a8d',import.meta.url)),onState=()=>{},onResult=()=>{},onError=()=>{},timeoutMs=60000}={}){
+  constructor({createWorker=()=>new Worker(new URL('./pose-worker.js?v=76b6ceb39636',import.meta.url)),onState=()=>{},onResult=()=>{},onError=()=>{},timeoutMs=60000}={}){
     this.createWorker=createWorker;this.onState=onState;this.onResult=onResult;this.onError=onError;this.timeoutMs=timeoutMs;
     this.worker=null;this.promise=null;this.ready=false;this.busy=false;this.delegate='';this.cancel=null;this.hands='idle';
   }
@@ -32,15 +32,15 @@ export class PoseService {
     return promise;
   }
   prepareHands(){
-    if(!this.ready||this.hands!=='idle')return;
+    if(!this.ready||(this.hands!=='idle'&&this.hands!=='error'))return;
     this.hands='loading';
     try{this.worker.postMessage({type:'prepare-hands'});}
     catch{this.hands='error';}
   }
-  sendFrame(bitmap,time,epoch,draftId,sword=false){
-    if(!this.ready||!this.worker||this.busy||(draftId!==undefined&&this.hands!=='ready')){bitmap.close();return false;}
+  sendFrame(bitmap,time,epoch,draftId,sword=false,heroSelect=false){
+    if(!this.ready||!this.worker||this.busy||((draftId!==undefined||heroSelect)&&this.hands!=='ready')){bitmap.close();return false;}
     this.busy=true;
-    try{this.worker.postMessage({type:'frame',bitmap,time,epoch,...(sword?{sword:true}:{}),...(draftId===undefined?{}:{draftId})},[bitmap]);return true;}
+    try{this.worker.postMessage({type:'frame',bitmap,time,epoch,...(sword?{sword:true}:{}),...(heroSelect?{heroSelect:true}:{}),...(draftId===undefined?{}:{draftId})},[bitmap]);return true;}
     catch(error){this.busy=false;bitmap.close();this.onError(error);return false;}
   }
   dispose(){this.cancel?.();this.cancel=null;this.worker?.terminate();this.worker=null;this.promise=null;this.ready=false;this.busy=false;this.hands='idle';}
