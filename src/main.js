@@ -1,15 +1,15 @@
-import {BattleEngine,MOVES,SWORD_MOVES,PALM_MOVES,WAVES,heroMove} from './combat.js?v=a59bf574264d';
-import {BattleScene} from './scene.js?v=a59bf574264d';
-import {GestureRecognizer} from './gestures.js?v=a59bf574264d';
-import {PoseService} from './pose-service.js?v=a59bf574264d';
-import {GameAudio} from './game-audio.js?v=a59bf574264d';
-import {initLanguageUI,t} from './i18n.js?v=a59bf574264d';
-import {DRAFT_TIME,CHARGE_COST,upgradeValues} from './progression.js?v=a59bf574264d';
-import {UpgradeGestureHold} from './upgrade-gestures.js?v=a59bf574264d';
-import {HeroPickHold,heroGesture} from './hero-pick.js?v=a59bf574264d';
-import {drawRosterHands} from './hero-roster.js?v=a59bf574264d';
-import {TRAINING_STEPS,SWORD_TRAINING,PALM_TRAINING,drawTrainingPose} from './training.js?v=a59bf574264d';
-import {swordHand} from './sword-gestures.js?v=a59bf574264d';
+import {BattleEngine,MOVES,SWORD_MOVES,PALM_MOVES,WAVES,heroMove} from './combat.js?v=11dc6bd334db';
+import {BattleScene} from './scene.js?v=11dc6bd334db';
+import {GestureRecognizer} from './gestures.js?v=11dc6bd334db';
+import {PoseService} from './pose-service.js?v=11dc6bd334db';
+import {GameAudio} from './game-audio.js?v=11dc6bd334db';
+import {initLanguageUI,t} from './i18n.js?v=11dc6bd334db';
+import {DRAFT_TIME,CHARGE_COST,upgradeValues} from './progression.js?v=11dc6bd334db';
+import {UpgradeGestureHold} from './upgrade-gestures.js?v=11dc6bd334db';
+import {HeroPickHold,heroGesture} from './hero-pick.js?v=11dc6bd334db';
+import {drawRosterHands} from './hero-roster.js?v=11dc6bd334db';
+import {TRAINING_STEPS,SWORD_TRAINING,PALM_TRAINING,drawTrainingPose} from './training.js?v=11dc6bd334db';
+import {swordHand} from './sword-gestures.js?v=11dc6bd334db';
 
 const $ = id => document.getElementById(id);
 const video = $('video');
@@ -84,7 +84,7 @@ export const battle = new BattleEngine(event => {
   if (type==='action' && (action.kind==='punch' || action.kind==='kick')) audio.play(action.kind);
   if (type==='launch' && !MOVES[action.kind].basic) audio.play(action.kind+'Launch');
   if (type==='hit') {
-    if (!MOVES[action.kind].sword && !MOVES[action.kind].gravity) audio.impact(action,critical);
+    if (!MOVES[action.kind].sword && (!MOVES[action.kind].gravity || MOVES[action.kind].basic)) audio.impact(action,critical);
     else if (action.kind!=='rain'||action.fallen%5===1) audio.play('hit');
   }
   if (['kill','telegraph','cleared'].includes(type)) audio.play(type);
@@ -270,14 +270,18 @@ function updateHUD() {
   setText($('xp-value'),progress.experience+' / '+progress.goal);
   setText($('wave'),training ? t('training') : battle.wave>WAVES.length ? `${t('endless')} · ${t('wave')} ${battle.wave}` :
     `${t('wave')} ${battle.wave} / ${WAVES.length}`);
-  setText($('enemy-name'),training ? t('trainingTarget') : target?t(target.kind):t('clear'));
+  setText($('enemy-name'),training ? t('trainingTarget') : target?t(target.kind)+(target.enraged?' · '+t('bossFrenzy'):''):t('clear'));
   $('enemy-hp').value = target ? target.hp/target.maxHp*100 : 0;
   setText($('remaining'),training?'':`${t('remaining')} ${alive}`);
   $('burn-stacks').hidden=!target?.burn;
   if(target?.burn)setText($('burn-stacks'),t('ember')+' ×'+target.burn.stacks);
   $('threat').hidden = !enemyAttacker;
   if (enemyAttacker) {
-    const warning = t(enemyAttacker.attack.kind);
+    const attack=enemyAttacker.attack;
+    const remaining=attack.phase==='windup'?attack.windup-attack.age+attack.travel:attack.travel-attack.age;
+    const imminent=remaining<=.44;
+    $('threat').dataset.imminent=String(imminent);
+    const warning=t(attack.kind)+(imminent && !['lunge','heavy','shot','surge'].includes(attack.kind)?' · '+t('evadeNow'):'');
     setText($('threat'),alive>1 ? t(enemyAttacker.kind)+' · '+warning : warning);
   }
   $('feedback').hidden = !transient || transient.until<=battle.time;

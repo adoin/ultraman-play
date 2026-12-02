@@ -1,4 +1,4 @@
-import {swordHand} from './sword-gestures.js?v=a59bf574264d';
+import {swordHand} from './sword-gestures.js?v=11dc6bd334db';
 
 export function heroGesture(hands,width,height){
   const recognized=new Set();

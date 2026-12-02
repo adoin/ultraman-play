@@ -1,4 +1,4 @@
-import {matchHands} from './sword-gestures.js?v=a59bf574264d';
+import {matchHands} from './sword-gestures.js?v=11dc6bd334db';
 
 // Wrist trajectories are in shoulder widths. Match finger shapes in camera space before mirroring a swipe.
 export class PalmGestures {

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
-import {ARENA,MOVES} from './combat.js?v=a59bf574264d';
-import {AvatarPose,driveJoint,prepareJoint} from './avatar-pose.js?v=a59bf574264d';
+import {ARENA,MOVES} from './combat.js?v=11dc6bd334db';
+import {AvatarPose,driveJoint,prepareJoint} from './avatar-pose.js?v=11dc6bd334db';
 
 const unit=t=>Math.max(0,Math.min(1,t));
 const ease=t=>t*t*(3-2*t);

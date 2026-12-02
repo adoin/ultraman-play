@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import {ARENA,CREATURES} from './combat.js?v=a59bf574264d';
-import {FIRE} from './progression.js?v=a59bf574264d';
-import {t} from './i18n.js?v=a59bf574264d';
+import {ARENA,CREATURES} from './combat.js?v=11dc6bd334db';
+import {FIRE} from './progression.js?v=11dc6bd334db';
+import {t} from './i18n.js?v=11dc6bd334db';
 
 const point=(e,fraction)=>new THREE.Vector3(e.x,CREATURES[e.kind].height*fraction,ARENA.eyeOrigin-e.distance+.16);
 const labels={ignite:'igniteHit',tick:'ember',blast:'blastHit',retort:'retortHit'};
