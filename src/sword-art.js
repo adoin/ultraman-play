@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
-import {AvatarPose} from './avatar-pose.js?v=76b6ceb39636';
-import {lightRibbon,revealRibbon,shapeRibbon} from './combat-light.js?v=76b6ceb39636';
-import {ARENA,CREATURES,MOVES} from './combat.js?v=76b6ceb39636';
+import {AvatarPose} from './avatar-pose.js?v=73421cfe73a3';
+import {lightRibbon,revealRibbon,shapeRibbon} from './combat-light.js?v=73421cfe73a3';
+import {ARENA,CREATURES,MOVES} from './combat.js?v=73421cfe73a3';
 
 const vec=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const clamp=THREE.MathUtils.clamp;

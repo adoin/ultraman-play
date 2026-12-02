@@ -7,7 +7,7 @@
   <meta name="description" content="在第三人称体感战斗中，化身守门人或剑圣，以拳脚、印式与剑影守住北闸。">
   <title>裂域回响 · Rift Resonance</title>
   <link rel="icon" href="./public/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=76b6ceb39636">
+  <link rel="stylesheet" href="./style.css?v=73421cfe73a3">
   <script type="importmap">
     {"imports":{"three":"./public/vendor/three/three.module.js","three/addons/":"./public/vendor/three/addons/"}}
   </script>
@@ -75,9 +75,11 @@
         <h2 id="enemy-name"></h2>
         <meter id="enemy-hp" min="0" max="100" value="100" aria-label="敌人生命"></meter>
         <small id="remaining"></small>
+        <small id="burn-stacks" hidden></small>
       </div>
       <p class="threat" id="threat" hidden></p>
       <p class="feedback" id="feedback" role="status" hidden></p>
+      <div id="buff-hits" aria-hidden="true"></div>
       <p class="pickup-feed" id="pickup-feed" role="status" hidden></p>
       <div class="pose-status" id="pose-status" hidden>
         <span id="pose-label" role="status"></span>
@@ -203,6 +205,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="./src/main.js?v=76b6ceb39636"></script>
+  <script type="module" src="./src/main.js?v=73421cfe73a3"></script>
 </body>
 </html>
