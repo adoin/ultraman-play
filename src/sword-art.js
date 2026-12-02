@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
-import {ARENA,CREATURES} from './combat.js?v=4f51609a2720';
+import {ARENA,CREATURES} from './combat.js?v=a548c8f48906';
 
 const vec=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const clamp=THREE.MathUtils.clamp;

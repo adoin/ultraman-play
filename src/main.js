@@ -1,14 +1,14 @@
-import {BattleEngine,MOVES,SWORD_MOVES,WAVES} from './combat.js?v=4f51609a2720';
-import {BattleScene} from './scene.js?v=4f51609a2720';
-import {GestureRecognizer} from './gestures.js?v=4f51609a2720';
-import {PoseService} from './pose-service.js?v=4f51609a2720';
-import {GameAudio} from './game-audio.js?v=4f51609a2720';
-import {initLanguageUI,t} from './i18n.js?v=4f51609a2720';
-import {CENTER_AIM,limitAim} from './targeting.js?v=4f51609a2720';
-import {DRAFT_TIME,MANA_COST} from './progression.js?v=4f51609a2720';
-import {UpgradeGestureHold} from './upgrade-gestures.js?v=4f51609a2720';
-import {TRAINING_STEPS,SWORD_TRAINING,drawTrainingPose} from './training.js?v=4f51609a2720';
-import {swordHand} from './sword-gestures.js?v=4f51609a2720';
+import {BattleEngine,MOVES,SWORD_MOVES,WAVES} from './combat.js?v=a548c8f48906';
+import {BattleScene} from './scene.js?v=a548c8f48906';
+import {GestureRecognizer} from './gestures.js?v=a548c8f48906';
+import {PoseService} from './pose-service.js?v=a548c8f48906';
+import {GameAudio} from './game-audio.js?v=a548c8f48906';
+import {initLanguageUI,t} from './i18n.js?v=a548c8f48906';
+import {CENTER_AIM,limitAim} from './targeting.js?v=a548c8f48906';
+import {DRAFT_TIME,MANA_COST} from './progression.js?v=a548c8f48906';
+import {UpgradeGestureHold} from './upgrade-gestures.js?v=a548c8f48906';
+import {TRAINING_STEPS,SWORD_TRAINING,drawTrainingPose} from './training.js?v=a548c8f48906';
+import {swordHand} from './sword-gestures.js?v=a548c8f48906';
 
 const $ = id => document.getElementById(id);
 const video = $('video');
@@ -83,8 +83,12 @@ export const battle = new BattleEngine(event => {
   if (type==='dodge-start') audio.play('dodge');
   if (type==='action' && MOVES[action.kind].sword) audio.play(action.kind);
   if (type==='action' && (action.kind==='punch' || action.kind==='kick')) audio.play(action.kind);
-  if (['launch','hit','kill','telegraph','cleared'].includes(type) &&
-      (action?.kind!=='rain'||type!=='hit'||action.fallen%5===1)) audio.play(type);
+  if (type==='launch') audio.play(action.kind+'Launch');
+  if (type==='hit') {
+    if (!MOVES[action.kind].sword) audio.impact(action,critical);
+    else if (action.kind!=='rain'||action.fallen%5===1) audio.play('hit');
+  }
+  if (['kill','telegraph','cleared'].includes(type)) audio.play(type);
   if (type==='hit') {
     if (training) {
       passTrainingStep(action.kind);
