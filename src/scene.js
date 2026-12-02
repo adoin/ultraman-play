@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
-import {ARENA,CREATURES,MOVES} from './combat.js?v=3da484e82171';
-import {chooseCombatTarget} from './targeting.js?v=3da484e82171';
-import {DROP_COLORS} from './progression.js?v=3da484e82171';
-import {Warden} from './warden.js?v=3da484e82171';
-import {wardenLaunch,wardenHit} from './warden-effects.js?v=3da484e82171';
-import {SwordArt} from './sword-art.js?v=3da484e82171';
+import {ARENA,CREATURES,MOVES} from './combat.js?v=b86af8f97a8d';
+import {chooseCombatTarget} from './targeting.js?v=b86af8f97a8d';
+import {DROP_COLORS} from './progression.js?v=b86af8f97a8d';
+import {Warden} from './warden.js?v=b86af8f97a8d';
+import {wardenLaunch,wardenHit} from './warden-effects.js?v=b86af8f97a8d';
+import {SwordArt} from './sword-art.js?v=b86af8f97a8d';
+import {CombatLight} from './combat-light.js?v=b86af8f97a8d';
 
 const v = (x=0,y=0,z=0) => new THREE.Vector3(x,y,z);
 const random = i => ((Math.sin(i*78.233)*43758.5453)%1+1)%1;
@@ -172,11 +173,15 @@ export class BattleScene {
     const loader = new GLTFLoader();
     const saint=loader.loadAsync(heroURL('sword-saint'));
     const mech=loader.loadAsync(heroURL('warden'));
-    const [heroAsset,wardenAsset]=await Promise.all([saint,mech,Promise.all(Object.keys(CREATURES).map(async kind => {
+    const fxURL=new URL('../public/fx/combat-emission.webp',import.meta.url);
+    fxURL.search=new URL(import.meta.url).search;
+    const atlas=new THREE.TextureLoader().loadAsync(fxURL.href);
+    const [heroAsset,wardenAsset,emission]=await Promise.all([saint,mech,atlas,Promise.all(Object.keys(CREATURES).map(async kind => {
       const asset = await loader.loadAsync(modelURL(kind));
       asset.hitBounds = new THREE.Box3().setFromObject(asset.scene);
       this.models.set(kind,asset);
     }))]);
+    this.lightFX=new CombatLight(this,emission);
     this.sword=new SwordArt(this,heroAsset);
     this.warden=new Warden(this,wardenAsset);
     this.showDemo();

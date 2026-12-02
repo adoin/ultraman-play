@@ -1,6 +1,6 @@
-import {PoseHold} from './pose-hold.js?v=3da484e82171';
-import {SwordGestures} from './sword-gestures.js?v=3da484e82171';
-import {cameraHorizontal,bodyPose} from './body-pose.js?v=3da484e82171';
+import {PoseHold} from './pose-hold.js?v=b86af8f97a8d';
+import {SwordGestures} from './sword-gestures.js?v=b86af8f97a8d';
+import {cameraHorizontal,bodyPose} from './body-pose.js?v=b86af8f97a8d';
 
 const LIMBS = [
   {side:'left',arm:[11,13,15],leg:[23,25,27]},
@@ -84,9 +84,11 @@ export class GestureRecognizer {
     if (out.head) out.dodge = this.updateHead(nose,noseScreen,easy);
     const arms = LIMBS.map(({arm}) => arm.map(index => points[index]));
     const wrists=arms.map(arm=>arm[2]);
+    let signed=[false,false];
     if (swordHands!==null) {
       const sword=this.swordGestures.update(wrists,LIMBS.map(l=>landmarks[l.arm[2]]),swordHands,time,easy,allowRain);
       out.swordReady=sword.ready;
+      signed=sword.signed;
       if (sword.action) {
         out.action=sword.action;out.side=LIMBS[sword.sideIndex].side;
       }
@@ -107,9 +109,10 @@ export class GestureRecognizer {
     }
     if (out.guard || out.action) {
       this.motion.clear();
-    } else if (swordHands===null) {
-      for (const {side,arm,leg} of LIMBS) {
-        if (!this.armed && !out.seal) this.checkLimb('punch',side,arm.map(index => points[index]),time,easy,out);
+    } else {
+      for (const [i,{side,arm,leg}] of LIMBS.entries()) {
+        if (signed[i]) this.motion.delete('punch-'+side);
+        else if (!this.armed && !out.seal) this.checkLimb('punch',side,arm.map(index => points[index]),time,easy,out);
         if (hips && !out.action) this.checkLimb('kick',side,leg.map(index => points[index]),time,easy,out);
         if (out.action) break;
       }
