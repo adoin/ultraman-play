@@ -1,4 +1,4 @@
-import {messages} from './i18n-catalog.js?v=a548c8f48906';
+import {messages} from './i18n-catalog.js?v=f80cbf045e4b';
 
 export const LANGUAGES = ['zh','en','ja'];
 const storageKey = 'rift-language';

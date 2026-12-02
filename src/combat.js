@@ -1,4 +1,4 @@
-import {MANA_COST,Progression,WARD_INTERVAL} from './progression.js?v=a548c8f48906';
+import {MANA_COST,Progression,WARD_INTERVAL} from './progression.js?v=f80cbf045e4b';
 
 export const CREATURES = {
   'cinder-walker':{hp:126,speed:1.55,reach:3.1,height:3.4,color:0xff9854,attacks:['heavy','shot']},
