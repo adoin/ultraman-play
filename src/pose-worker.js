@@ -1,5 +1,5 @@
 self.exports = {};
-importScripts('../public/vendor/vision_bundle.js?v=f80cbf045e4b');
+importScripts('../public/vendor/vision_bundle.js?v=3da484e82171');
 const { FilesetResolver, PoseLandmarker, GestureRecognizer } = self.exports;
 let model,hands,vision,delegate='GPU';
 self.onmessage=async({data})=>{
@@ -47,7 +47,8 @@ self.onmessage=async({data})=>{
       if(delegate==='GPU'&&ms>300){try{await model.setOptions({baseOptions:{delegate:'CPU'}});delegate='CPU';}catch{/* Keep the working GPU graph if fallback is unavailable. */}}
       const handPoints=data.sword && hands && result.landmarks.length ?
         hands.recognizeForVideo(data.bitmap,data.time).landmarks : [];
-      self.postMessage({type:'result',points:result.landmarks[0]||null,handPoints,time:data.time,epoch:data.epoch,ms,delegate,width:data.bitmap.width,height:data.bitmap.height});}
+      self.postMessage({type:'result',points:result.landmarks[0]||null,worldPoints:result.worldLandmarks?.[0]??null,
+        handPoints,time:data.time,epoch:data.epoch,ms,delegate,width:data.bitmap.width,height:data.bitmap.height});}
     catch(error){self.postMessage({type:'frame-error',epoch:data.epoch,detail:String(error)});}
     finally{data.bitmap.close();}
   }

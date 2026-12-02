@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {ARENA,CREATURES,MOVES} from './combat.js?v=f80cbf045e4b';
+import {ARENA,CREATURES,MOVES} from './combat.js?v=3da484e82171';
 
 const v=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const axis=v(0,1,0);
